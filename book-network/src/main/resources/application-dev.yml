@@ -1,0 +1,38 @@
+#dev profile:
+#A profile in Spring is a logical name for a specific environment or configuration(dev , test, prod)
+
+spring:
+  datasource:
+    url: jdbc:postgres://localhost:5432/book_social_network
+    username: username
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+
+    hibernate:
+      ddl-auto: update
+    show-sql: false   #by default false , to show consol off sql
+    properties:
+      hibernate:
+        format_sql: true
+
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSLDialect
+
+  mail:
+    host: localhost
+    port: 1025
+    username: sondes
+    password: sondes
+    properties:
+      mail:
+        smtp:
+          trust: "*"
+        auth: true
+        starttls:
+          enable: true
+        connectiontimout: 5000
+        timeout: 3000
+        writetimeout: 5000
+
+
