@@ -3,10 +3,12 @@
 
 spring:
   datasource:
-    url: jdbc:postgres://localhost:5432/book_social_network
-    username: username
-    password: password
+    url: jdbc:postgresql://localhost:5432/book_social_network
+    username: your_db_user
+    password: your_db_password
     driver-class-name: org.postgresql.Driver
+
+
   jpa:
 
     hibernate:
@@ -17,7 +19,7 @@ spring:
         format_sql: true
 
     database: postgresql
-    database-platform: org.hibernate.dialect.PostgreSLDialect
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
 
   mail:
     host: localhost
@@ -36,3 +38,8 @@ spring:
         writetimeout: 5000
 
 
+application:
+  security:
+    jwt:
+      secret-key: 3208f417348672aefe198cd58281ca2f152302787569cb5272b4c1ca4a7d03d4
+      expiration: 8640000
