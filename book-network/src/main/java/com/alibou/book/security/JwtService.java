@@ -11,20 +11,20 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.Function;
+
+
 
 @Service
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class JwtService {
-    @Value("${application.security.jwt.expiration}")
 
+    @Value("${application.security.jwt.expiration}")
     private long jwtExpiration;
 
     @Value("${application.security.jwt.secret-key}")
@@ -36,20 +36,23 @@ public class JwtService {
 
 
 
-    public String generateToken(UserDetails userDetails)
-    {
-        return generateToken(new HashMap<>(),userDetails);
+
+
+
+    public String generateToken(UserDetails userDetails) {
+        return generateToken(new HashMap<>(), userDetails);
     }
 
-    private  String generateToken
-            (Map<String, Objects> claims,
-             UserDetails userDetails) {
-        return buildToken(claims,userDetails,jwtExpiration);
+    public String generateToken(
+            Map<String, Object> extraClaims,
+            UserDetails userDetails
+    ) {
+        return buildToken(extraClaims, userDetails, jwtExpiration);
     }
 
 
     private String buildToken
-            (Map<String, Objects> extraclaims,
+            (Map<String, Object> extraclaims,
              UserDetails userDetails,
              long jwtExpiration
             ) {

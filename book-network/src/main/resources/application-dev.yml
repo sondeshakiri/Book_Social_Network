@@ -3,9 +3,9 @@
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/book_social_network
-    username: your_db_user
-    password: your_db_password
+    url: jdbc:postgresql://localhost:5433/book_social_network
+    username: username
+    password: password
     driver-class-name: org.postgresql.Driver
 
 
@@ -43,3 +43,14 @@ application:
     jwt:
       secret-key: 3208f417348672aefe198cd58281ca2f152302787569cb5272b4c1ca4a7d03d4
       expiration: 8640000
+
+
+  mailing:
+    frontend:
+      activation_url: http://localhost:4200/activate-account
+
+
+
+server:
+  port:
+    8080

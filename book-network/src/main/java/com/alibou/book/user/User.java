@@ -18,8 +18,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.apache.commons.lang3.stream.LangCollectors.collect;
-
 
 @Getter
 @Setter
@@ -27,7 +25,7 @@ import static org.apache.commons.lang3.stream.LangCollectors.collect;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name=" User")
+@Table(name="_user")
 @EntityListeners(AuditingEntityListener.class)
 public class User implements UserDetails, Principal {
 
@@ -52,10 +50,9 @@ public class User implements UserDetails, Principal {
     @Column(insertable = false)
     private  LocalDateTime lastModificationDate;
 
-//priavet list off roles
 
 
-    private String fullName(){
+    public String fullName(){
         return firstname+" "+lastname;
     }
 
@@ -78,18 +75,8 @@ public class User implements UserDetails, Principal {
     }
 
     @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
-
-    @Override
     public boolean isAccountNonLocked() {
         return !accountLocked;
-    }
-
-    @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
     }
 
     @Override

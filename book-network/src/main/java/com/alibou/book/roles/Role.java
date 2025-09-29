@@ -8,9 +8,10 @@ import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
 import java.time.LocalDateTime;
 import java.util.List;
+
+
 
 @Getter
 @Setter
@@ -19,20 +20,18 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @EntityListeners(AuditingEntityListener.class)
-
+@Table(name="_role")
 public class Role {
 
 
     @ManyToMany(mappedBy = "roles")
     @JsonIgnore
     private List<User> users;
-
-
     @Id
     @GeneratedValue
     private Integer id;
     @Column(unique = true)
-    private String Name;
+    private String name;
     @CreatedDate
     @Column(nullable = false,updatable = false)
     private LocalDateTime createdDate;
@@ -41,7 +40,5 @@ public class Role {
     private  LocalDateTime lastModificationDate;
 
 
-    public String getName() {
-        return Name;
-    }
+
 }
